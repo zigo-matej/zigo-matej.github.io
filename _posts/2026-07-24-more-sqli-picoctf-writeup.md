@@ -2,7 +2,7 @@
 layout: post
 title: More SQLi picoCTF writeup
 date: 2026-07-24 14:46 +0200
-categories: [CTF writeup]
+categories: [CTF writeups]
 ---
 As the name of the challenge already suggested i knew this website would be vulnerable to SQL injection. After launching the site a simple login form was shown with username and password inputs. I tried a simple payload just to see what happens and the server responded with error message showing the whole sql query which confirmed it was not using input sanitization or any other method to prevent SQL injection.
 
@@ -28,7 +28,7 @@ password: ' OR 1=1;--
 
 The final query that the server execuded looked like this:
 
-```SQL
+```sql
 SELECT id FROM users WHERE password = '' OR 1=1;-- AND username = '1'
 ```
 
